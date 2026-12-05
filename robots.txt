@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://od-forge.github.io/doclantern/sitemap.xml

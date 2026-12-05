@@ -1,525 +1,488 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DocLantern – AI Notebook</title>
-<meta name="description" content="DocLantern – AI Notebook gizlilik politikası / privacy policy. Belgeleriniz yalnızca bilgisayarınızda işlenir. OD Forge.">
-<meta name="theme-color" content="#191a1e">
+<title>Gizlilik politikası · DocLantern</title>
+<meta name="description" content="DocLantern gizlilik politikası: belgeleriniz yalnızca bilgisayarınızda işlenir, analitik, reklam ve hesap yoktur. İnternetin hangi durumlarda kullanıldığını burada bulabilirsiniz.">
+<link rel="canonical" href="https://od-forge.github.io/doclantern/privacy.html">
+<link rel="alternate" hreflang="tr" href="https://od-forge.github.io/doclantern/privacy.html?lang=tr">
+<link rel="alternate" hreflang="en" href="https://od-forge.github.io/doclantern/privacy.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://od-forge.github.io/doclantern/privacy.html">
+<meta property="og:title" content="DocLantern · Gizlilik politikası">
+<meta property="og:image" content="https://od-forge.github.io/doclantern/og-image.png">
+<meta name="theme-color" content="#0D0F14">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preload" as="image" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js")</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* Same tokens as index.html (palette from the DocLantern app + icon) */
 :root{
-  --graphite:#191a1e; --surface:#212227; --surface-2:#282a30; --line:#31333b; --line-soft:#2a2c33;
-  --text:#eeeef2; --body:#dcdde3; --muted:#c3c5ce; --muted-2:#9496a2; --dim:#a9abb6;
-  --blue:#5c86d6; --blue-ink:#89a9ea; --blue-soft:rgba(92,134,214,.14); --ok:#5fb089; --no:#d5776a;
-  --serif:"Newsreader", Georgia, "Times New Roman", serif;
-  --sans:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --ease:cubic-bezier(.2,.75,.2,1);
+  --bg:#0D0F14;--bg-2:#11141A;--panel:#161A22;--panel-2:#1C2130;
+  --line:rgba(170,195,255,.08);--line-2:rgba(170,195,255,.16);
+  --text:#EEF1F7;--mute:#A9B0BF;--dim:#737B8D;
+  --brand:#5C86D6;--brand-2:#9DBAF2;--brand-deep:#3F6FD0;--accent:#7B6CF0;
+  --success:#5FC08F;--danger:#E0776B;
+  --grad-1:linear-gradient(135deg,#86A8EE 0%,#4F7DDB 50%,#3462C4 100%);
+  --r:18px;--pill:999px;
+  --shadow-2:0 1px 0 rgba(255,255,255,.06) inset,0 30px 80px -40px rgba(0,0,0,.9);
+  --font-d:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-m:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --sp-bg:#0B0D12;--sp-accent:#6F96E6;--sp-accent2:#B4CCFF;--sp-text:#EEF1F7;
+  color-scheme:dark;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--graphite);color:var(--text);font:400 16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--blue-ink)}
-img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--blue-ink);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;margin:0}
-p{margin:0}
-code{font:500 .9em/1 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--surface-2);border:1px solid var(--line);
-  padding:3px 7px;border-radius:6px;color:var(--text);white-space:nowrap}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 var(--font-d);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:rgba(92,134,214,.35)}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1160px,100% - 48px);margin-inline:auto}
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(120px)}
+.bgfx .b1{width:60vw;height:60vw;left:-20vw;top:-25vw;background:rgba(79,125,219,.11)}
+.bgfx .b2{width:46vw;height:46vw;right:-16vw;top:30vh;background:rgba(123,108,240,.06)}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad-1);z-index:120}
+.card{position:relative;border-radius:var(--r);background:linear-gradient(180deg,rgba(28,33,48,.72),rgba(18,21,29,.72));box-shadow:var(--shadow-2)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(180deg,rgba(190,210,255,.18),rgba(190,210,255,.04) 45%,rgba(190,210,255,.08));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@supports (backdrop-filter:blur(1px)){.card{backdrop-filter:blur(16px) saturate(140%)}}
+.eb{display:inline-flex;align-items:center;gap:10px;font:500 11.5px/1 var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-2);margin:0 0 18px}
+.eb::before{content:"";width:18px;height:1px;background:currentColor;opacity:.6}
+.gt{background:linear-gradient(180deg,var(--text) 30%,#BCC5D8);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* üst menü (ana sayfayla aynı) */
-.progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:40;transform-origin:left;transform:scaleX(0);
-  background:linear-gradient(90deg,var(--blue),var(--blue-ink));pointer-events:none}
-.nav{position:sticky;top:0;z-index:30;background:rgba(25,26,30,.82);backdrop-filter:saturate(140%) blur(12px);
-  -webkit-backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line-soft)}
-.nav-in{display:flex;align-items:center;gap:20px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;color:var(--text)}
-.brand img{width:30px;height:30px;border-radius:8px}
-.brand-sub{color:inherit;font-weight:600}
-.lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin-left:auto}
-.lang button{all:unset;cursor:pointer;font-size:13px;font-weight:500;padding:5px 10px;border-radius:7px;color:var(--muted)}
-.lang button[aria-pressed="true"]{background:var(--surface-2);color:var(--text)}
-.lang button:focus-visible{outline:2px solid var(--blue-ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--sans);text-decoration:none;color:var(--text);
-  padding:10px 15px;border-radius:11px;border:1px solid var(--line);transition:background .15s,border-color .15s}
-.btn:hover{border-color:var(--muted-2);background:var(--surface)}
-.btn svg{width:16px;height:16px}
-.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn-primary:hover{background:#6b93df;border-color:#6b93df}
+/* nav */
+.nav{position:fixed;top:16px;left:0;right:0;z-index:100}
+.nav-in{display:flex;align-items:center;gap:10px;height:60px;padding:0 10px 0 16px;border-radius:var(--pill);background:rgba(17,20,27,.75);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(150%)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em;margin-right:auto}
+.brand img{width:32px;height:32px;border-radius:9px}
+.back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--pill);border:1px solid var(--line-2);font-size:14px;font-weight:500;color:var(--mute);transition:color .2s,border-color .2s,background .2s}
+.back:hover{color:var(--text);border-color:var(--brand-2);background:rgba(225,235,255,.05)}
+.back svg{width:16px;height:16px;transition:transform .2s var(--ease-out)}.back:hover svg{transform:translateX(-3px)}
+.lang{position:relative;display:flex;padding:3px;border-radius:var(--pill);background:rgba(225,235,255,.05);border:1px solid var(--line);font:500 12px/1 var(--font-m)}
+.lang button{position:relative;z-index:1;width:40px;height:30px;border-radius:var(--pill);color:var(--mute);transition:color .25s}
+.lang button[aria-pressed="true"]{color:#fff}
+.lang .knob{position:absolute;top:3px;left:3px;width:40px;height:30px;border-radius:var(--pill);background:var(--brand);transition:transform .25s var(--ease-out)}
+.lang[data-l="en"] .knob{transform:translateX(40px)}
 
-/* başlık */
-.intro{position:relative;overflow:hidden;padding:80px 0 56px}
-.intro::before{content:"";position:absolute;right:-14%;top:-60%;width:900px;height:900px;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(92,134,214,.18),transparent 70%)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 var(--sans);color:var(--blue-ink);
-  background:var(--blue-soft);border:1px solid rgba(137,169,234,.25);padding:7px 11px;border-radius:999px}
-.eyebrow svg{width:14px;height:14px}
-.intro h1{font-size:clamp(2.3rem,4.4vw,3.7rem);line-height:1.06;letter-spacing:-.025em;margin-top:22px;max-width:24ch}
-.intro h1 span{display:block;color:var(--dim)}
-.intro .lede{margin-top:22px;color:var(--muted);font-size:1.12rem;max-width:62ch}
-.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--muted-2);font-size:14px}
-.meta span{display:flex;align-items:center;gap:7px}
-.meta svg{width:15px;height:15px}
+/* hero */
+.hero{padding:150px 0 50px}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+h1{margin:0;font-size:clamp(40px,5.6vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1.04}
+.upd{margin-top:18px;font:500 12.5px/1.5 var(--font-m);color:var(--dim)}
+.lead{color:var(--mute);font-size:18px;max-width:620px;margin:18px 0 0}
+/* privacy shield (same build as Real Time Game Translator, recolored to DocLantern blue) */
+.shm{position:relative;aspect-ratio:1;max-width:400px;width:100%;margin:0 auto}
+.shm svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.shm .ring{fill:none;stroke:rgba(157,186,242,.22);stroke-width:1}
+.shm .ring.d{stroke-dasharray:3 7;animation:shspin 40s linear infinite;transform-origin:200px 200px}
+.shm .ring.d2{stroke-dasharray:1 12;animation:shspin 26s linear infinite reverse;transform-origin:200px 200px}
+.shm .orbit{transform-origin:200px 200px;animation:shspin 14s linear infinite}
+.shm .orbit.r{animation-duration:22s;animation-direction:reverse}
+.shm .orb{fill:#9DBAF2}.shm .orb.g{fill:#5FC08F}
+.shm .sh-glow{filter:blur(30px);opacity:.5;animation:shpulse 4s ease-in-out infinite}
+.shm .sh-body{fill:url(#dshg);stroke:url(#dshe);stroke-width:2}
+.shm .lock{fill:none;stroke:#F2F6FF;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.shm .lock-g{transform-origin:200px 205px;animation:shbreath 4s ease-in-out infinite}
+.shm .scan{fill:url(#dscg);opacity:.6;animation:shscan 3.2s ease-in-out infinite}
+.shm .shc{position:absolute;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:500;line-height:1.2;white-space:nowrap;color:#EEF1F7;
+  background:rgba(14,17,24,.86);border:1px solid rgba(170,195,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 30px -10px rgba(0,0,0,.8);animation:shfloat 6s ease-in-out infinite}
+.shm .shc i{width:6px;height:6px;border-radius:50%;background:#5FC08F;box-shadow:0 0 8px #5FC08F}
+.shm .shc:nth-of-type(1){top:8%;left:-8%}
+.shm .shc:nth-of-type(2){top:22%;right:-4%;animation-delay:-1.5s}
+.shm .shc:nth-of-type(3){bottom:20%;left:-10%;animation-delay:-3s}
+.shm .shc:nth-of-type(4){bottom:6%;right:-2%;animation-delay:-4.5s}
+.shm.pre .draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.shm.pre.in .draw{transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1);stroke-dashoffset:0}
+.shm.pre .shc{opacity:0;scale:.6}
+.shm.pre.in .shc{opacity:1;scale:1;transition:opacity .5s ease,scale .8s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(.5s + var(--i)*.12s)}
+@keyframes shspin{to{transform:rotate(360deg)}}
+@keyframes shfloat{50%{transform:translateY(-10px)}}
+@keyframes shscan{0%,100%{transform:translateY(-70px)}50%{transform:translateY(70px)}}
+@keyframes shpulse{50%{opacity:.3}}
+@keyframes shbreath{50%{transform:scale(1.03)}}
+@media(max-width:560px){.shm .shc{font-size:11px;padding:6px 10px}.shm .shc:nth-of-type(1),.shm .shc:nth-of-type(3){left:-2%}.shm .shc:nth-of-type(2),.shm .shc:nth-of-type(4){right:-2%}}
+@media (prefers-reduced-motion:reduce){.shm *{animation:none!important;transition:none!important}.shm.pre .draw{stroke-dashoffset:0}.shm.pre .shc{opacity:1;scale:1}}
+.hero .shm{max-width:340px;margin:0 0 0 auto}
 
-/* bir bakışta */
-.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
-.g{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 22px;transition:border-color .2s,transform .25s var(--ease)}
-.g:hover{border-color:var(--muted-2);transform:translateY(-3px)}
-.g .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue-ink);margin-bottom:16px}
-.g .ic svg{width:19px;height:19px}
-.g b{display:block;font-weight:600;font-size:15.5px;margin-bottom:5px}
-.g p{color:var(--muted);font-size:14.5px;line-height:1.55}
+/* data flow */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 60px}
+.zone{padding:24px}
+.zone .hd{display:flex;align-items:center;gap:10px;font:500 11.5px/1 var(--font-m);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.zone .hd i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent)}
+.zone ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px;color:var(--mute)}
+.zone li{display:flex;gap:10px}.zone li::before{content:"";flex:none;width:5px;height:5px;margin-top:10px;border-radius:50%;background:var(--c);opacity:.7}
 
-/* içerik + içindekiler */
-.body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;padding-top:40px;padding-bottom:104px;border-top:1px solid var(--line-soft);margin-top:64px}
-.toc{position:sticky;top:96px;align-self:start;padding-top:24px}
-.toc small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px}
-.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
-.toc a{display:flex;gap:10px;padding:7px 0 7px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);
-  text-decoration:none;font-size:14px;line-height:1.4;transition:color .2s,border-color .2s}
-.toc a span{color:var(--muted-2);font-variant-numeric:tabular-nums}
+/* body */
+.doc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start;padding-bottom:100px}
+.toc{position:sticky;top:110px;padding:18px 10px}
+.toc b{display:block;padding:0 12px 10px;font:500 11.5px/1 var(--font-m);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.toc a{position:relative;display:block;padding:8px 12px;border-radius:10px;font-size:14.5px;color:var(--mute);transition:color .2s,background .2s}
 .toc a:hover{color:var(--text)}
-.toc a.active{color:var(--text);border-left-color:var(--blue)}
-.toc a.active span{color:var(--blue-ink)}
-.content{max-width:740px}
-.sec{padding:28px 0 36px;border-bottom:1px solid var(--line-soft);scroll-margin-top:90px}
-.sec:last-child{border-bottom:0}
-.sec .num{font:500 13px/1 var(--sans);color:var(--blue-ink);letter-spacing:.04em}
-.sec h2{font-size:clamp(1.6rem,2.6vw,2rem);line-height:1.2;margin:10px 0 14px}
-.sec p{color:var(--body)}
-.sec p + p,.sec p + .rows,.sec .rows + p,.sec p + .cards,.sec p + .chips{margin-top:16px}
+.toc a.on{color:var(--text);background:rgba(92,134,214,.10)}
+.toc a.on::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:var(--brand)}
+.art section{padding:6px 0 34px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.art section:last-child{border-bottom:0}
+.art h2{margin:0 0 14px;font-size:clamp(24px,2.4vw,30px);letter-spacing:-.025em;line-height:1.2;display:flex;gap:14px;align-items:baseline}
+.art h2 .n{font:500 13px/1 var(--font-m);color:var(--brand-2)}
+.art p{margin:0 0 14px;color:var(--mute)}
+.art ul{margin:0 0 14px;padding-left:20px;color:var(--mute)}
+.art li{margin:6px 0}
+.art b,.art strong{color:var(--text);font-weight:600}
+.art code{font:500 13.5px/1 var(--font-m);padding:3px 7px;border-radius:6px;background:rgba(225,235,255,.06);color:var(--brand-2)}
+.art a{color:var(--brand-2);border-bottom:1px solid rgba(157,186,242,.3)}
+.mail{display:inline-flex;align-items:center;gap:10px;margin-top:6px;padding:12px 20px;border-radius:var(--pill);background:var(--grad-1);color:#fff!important;font-weight:600;border:0!important}
+footer{padding:36px 0;border-top:1px solid var(--line);font:500 12px/1.5 var(--font-m);color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-/* satırlar: yerel veriler */
-.rows{display:flex;flex-direction:column;gap:10px}
-.row{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.row .ic{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);color:var(--blue-ink)}
-.row .ic svg{width:16px;height:16px}
-.row p{color:var(--body);font-size:15.5px;padding-top:4px}
+/* mobile floating section pill */
+.pill{position:fixed;left:50%;bottom:16px;z-index:90;display:none;align-items:center;gap:10px;width:min(440px,calc(100% - 24px));padding:8px 8px 8px 10px;border-radius:var(--pill);
+  background:rgba(13,15,20,.88);border:1px solid var(--line-2);backdrop-filter:blur(18px);transform:translate(-50%,0);box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.pill svg{width:34px;height:34px;flex:none;transform:rotate(-90deg)}
+.pill circle{fill:none;stroke-width:3}
+.pill .tt{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill .tt small{display:block;font:500 10.5px/1.2 var(--font-m);color:var(--dim);letter-spacing:.08em}
+.pill button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center}
+.pill button:disabled{opacity:.35}
+.pill button svg{width:16px;height:16px;transform:none}
 
-/* kartlar: internet kullanımı */
-.cards{display:grid;gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.card h3{font:600 15.5px/1.3 var(--sans);letter-spacing:0;display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.card h3 svg{width:17px;height:17px;color:var(--blue-ink)}
-.card p{color:var(--muted);font-size:15px}
+.pt{position:fixed;inset:0;z-index:250;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--sp-bg);opacity:1;pointer-events:none;transition:opacity .55s var(--ease-out)}
+.pt::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(111,150,230,.24),transparent);filter:blur(20px)}
+.pt img{position:relative;width:56px;height:56px;border-radius:15px;box-shadow:0 14px 34px -10px rgba(79,125,219,.6)}
+.pt span{position:relative;font:600 15px/1 var(--font-d);letter-spacing:.02em;color:var(--sp-text);text-transform:lowercase}
+.pt.off{opacity:0}
+.pt.go{opacity:1;transition-duration:.45s}
+main{transition:opacity .15s}.lswap main{opacity:0}
 
-/* çipler: toplanmayanlar */
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--text);background:var(--surface);
-  border:1px solid var(--line);border-radius:999px;padding:8px 14px}
-.chip svg{width:14px;height:14px;color:var(--no)}
-
-/* iletişim kutusu */
-.contact{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  background:radial-gradient(120% 140% at 100% 0%,rgba(92,134,214,.16),transparent 60%),var(--surface);
-  border:1px solid var(--line);border-radius:18px;padding:26px 28px}
-.contact b{display:block;font:500 1.35rem/1.25 var(--serif);margin-bottom:4px}
-.contact p{color:var(--muted);font-size:15px}
-
-footer{background:linear-gradient(180deg,#1d1e23,#17181c);border-top:1px solid var(--line-soft);color:var(--muted);font-size:14.5px}
-.foot-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding:64px 0 48px}
-.foot-brand .brand{font-size:16px;color:var(--text)}
-.foot-brand .brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 22px rgba(92,134,214,.35)}
-.foot-brand p{margin-top:16px;max-width:36ch;line-height:1.6;color:var(--muted)}
-.social{display:flex;gap:10px;margin-top:22px}
-.social a{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);
-  color:var(--muted);transition:color .2s,border-color .2s,transform .2s var(--ease)}
-.social a:hover{color:var(--text);border-color:var(--muted-2);transform:translateY(-2px)}
-.social svg{width:17px;height:17px}
-.foot-col h4{margin:6px 0 18px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.foot-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.foot-col a{color:var(--body,#c9cad2);text-decoration:none;transition:color .2s}
-.foot-col a:hover{color:var(--blue-ink)}
-.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;
-  border-top:1px solid var(--line-soft);padding:24px 0 32px;font-size:13.5px;color:var(--muted-2)}
-@media (max-width:820px){
-  .foot-top{grid-template-columns:1fr 1fr;gap:36px 24px;padding:52px 0 36px}
-  .foot-brand{grid-column:1 / -1}
+/* ===== splash ===== */
+@property --sr{syntax:'<length>';inherits:false;initial-value:0px}
+#splash{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:var(--sp-bg);color:var(--sp-text);cursor:pointer}
+#splash.iris{-webkit-mask:radial-gradient(circle at 50% 46%,transparent calc(var(--sr) - 140px),#000 var(--sr));mask:radial-gradient(circle at 50% 46%,transparent calc(var(--sr) - 140px),#000 var(--sr));transition:--sr 1.25s cubic-bezier(.7,0,.2,1)}
+#splash.iris.open{--sr:160vmax}
+html.sp-on,html.sp-on body{overflow:hidden}
+#splash .g1,#splash .g2{position:absolute;inset:0;transition:opacity .6s ease}
+#splash .g1{background:radial-gradient(40% 36% at 50% 44%,rgba(96,110,220,.24),transparent 70%),radial-gradient(28% 24% at 46% 52%,rgba(140,110,230,.12),transparent 72%)}
+#splash .g2{opacity:0;background:radial-gradient(40% 36% at 50% 44%,rgba(111,150,230,.28),transparent 70%),radial-gradient(28% 24% at 54% 52%,rgba(180,204,255,.14),transparent 72%)}
+#splash.s2 .g1{opacity:0}#splash.s2 .g2{opacity:1}
+#splash .vig{position:absolute;inset:0;background:radial-gradient(ellipse 120% 90% at 50% 45%,transparent 40%,rgba(0,0,0,.7))}
+#splash .grid{position:absolute;inset:0;opacity:.035;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:84px 84px;background-position:center;
+  -webkit-mask:radial-gradient(circle at 50% 46%,#000,transparent 62%);mask:radial-gradient(circle at 50% 46%,#000,transparent 62%)}
+#splash .c{position:relative;display:flex;flex-direction:column;align-items:center;transform:translateY(-2vh);transition:transform .9s cubic-bezier(.6,0,.2,1),opacity .6s ease,filter .6s ease}
+#splash.out .c{transform:translateY(-2vh) scale(.94);opacity:0;filter:blur(10px)}
+#splash .mk{position:relative;width:300px;height:300px;display:grid;place-items:center}
+#splash .glow{position:absolute;inset:16%;border-radius:50%;filter:blur(30px);transition:background .6s ease;background:radial-gradient(circle,rgba(110,120,255,.36),rgba(150,110,240,.12) 50%,transparent 72%);animation:spIn 1.4s ease .2s both}
+#splash.s2 .glow{background:radial-gradient(circle,rgba(111,150,230,.46),rgba(180,204,255,.14) 50%,transparent 72%)}
+#splash .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+#splash .ring circle{fill:none}
+#splash .ring .t{stroke:rgba(255,255,255,.08);stroke-width:.6;animation:spIn 1s ease .2s both}
+#splash .ring .d{stroke:rgba(255,255,255,.15);stroke-width:.6;stroke-dasharray:.6 2.4;transform-origin:100px 100px;animation:spIn 1.2s ease .5s both,spSpin 40s linear infinite}
+#splash .ring .p{stroke-width:1.2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:opacity .6s ease}
+#splash .ring .p1{stroke:url(#spG1)}#splash .ring .p2{stroke:url(#spG2);opacity:0}
+#splash.s2 .ring .p1{opacity:0}#splash.s2 .ring .p2{opacity:1}
+#splash .lay{position:absolute;inset:0;display:grid;place-items:center}
+#splash .studio{width:76%;height:auto;opacity:0;filter:blur(18px);transform:scale(1.18);animation:spLogo 1.5s cubic-bezier(.16,.84,.24,1) .15s forwards}
+#splash.s2 .studio{animation:spStudioOut .5s ease forwards}
+#splash .pcard{width:44%;aspect-ratio:1;border-radius:24%;overflow:hidden;opacity:0;filter:blur(14px);transform:scale(.6);box-shadow:0 26px 50px -16px rgba(79,125,219,.65);position:relative}
+#splash .pcard img{width:100%;height:100%}
+#splash .pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%)}
+#splash.s3 .pcard{animation:spPop .9s cubic-bezier(.34,1.56,.64,1) forwards}
+#splash.s3 .pcard::after{animation:spGlint .9s ease .85s forwards}
+#splash .words{position:relative;height:96px;margin-top:20px;width:min(560px,90vw)}
+#splash .word{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;justify-content:center;line-height:1.1}
+#splash .word i{display:inline-block;font-style:normal;overflow:hidden;padding-bottom:.08em}
+#splash .word i b{display:inline-block;font-weight:inherit;transform:translateY(110%)}
+#splash .w1{font-weight:300;font-size:36px;letter-spacing:.38em;padding-left:.38em}
+#splash .w1 i b{animation:spUp .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.55s + var(--i)*50ms)}
+#splash.s2 .w1 i b{animation:spOut .5s cubic-bezier(.6,0,.4,1) forwards;animation-delay:calc(var(--i)*35ms);transform:none}
+#splash .w2{font-weight:700;font-size:44px;letter-spacing:-.02em;flex-direction:column;align-items:center}
+#splash .w2 .l{display:flex;justify-content:center}
+#splash .w2.sm{font-size:30px}
+#splash.s3 .w2 i b{animation:spUp .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.25s + var(--i)*45ms)}
+#splash .w2 .nm{display:inline-flex;flex-direction:column;align-items:stretch}
+#splash .uline{height:2px;margin-top:10px;background:var(--sp-accent);border-radius:2px;transform:scaleX(0);transform-origin:0 50%}
+#splash.s3 .uline{transition:transform .7s var(--ease-out) .85s;transform:scaleX(1)}
+#splash .meta{display:flex;align-items:center;gap:14px;margin-top:8px;font:500 10.5px/1 var(--font-m);letter-spacing:.3em;color:rgba(238,241,247,.55);animation:spIn .8s ease 1s both}
+#splash .meta .lb{transition:opacity .3s}
+#splash .meta .lb.f{opacity:0}
+#splash .meta em{font-style:normal;color:rgba(255,255,255,.85);min-width:3ch;text-align:right;letter-spacing:.12em}
+#splash .bar{position:relative;width:64px;height:1px;background:rgba(255,255,255,.12);overflow:hidden}
+#splash .bar i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8FA0FF,#C2B0FF);transition:background .6s}
+#splash.s2 .bar i{background:linear-gradient(90deg,var(--sp-accent),var(--sp-accent2))}
+@keyframes spIn{from{opacity:0}}
+@keyframes spSpin{to{transform:rotate(360deg)}}
+@keyframes spLogo{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes spUp{to{transform:none}}
+@keyframes spOut{from{transform:none}to{transform:translateY(-110%)}}
+@keyframes spStudioOut{from{opacity:1;filter:blur(0);transform:none}to{opacity:0;filter:blur(12px);transform:scale(.9)}}
+@keyframes spPop{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes spGlint{to{transform:translateX(130%)}}
+@media(max-width:600px){
+  #splash .mk{width:60vw;height:60vw}
+  #splash .w1{font-size:clamp(20px,6vw,30px)}
+  #splash .w2{font-size:clamp(28px,9vw,40px)}#splash .w2.sm{font-size:clamp(20px,6vw,28px)}
+  #splash .words{height:80px}
 }
-@media (max-width:420px){ .foot-bottom{flex-direction:column;align-items:flex-start} }
-
-/* dil: aynı anda yalnızca biri görünür */
-[data-lang-block]{display:none}
-html[lang="tr"] [data-lang-block="tr"],html[lang="en"] [data-lang-block="en"]{display:block}
-html[lang="tr"] span[data-lang-block="tr"],html[lang="en"] span[data-lang-block="en"]{display:inline}
-
-/* animasyonlar */
-.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
-.js .rv.in{opacity:1;transform:none}
-
-@media (max-width:980px){
-  .glance{grid-template-columns:repeat(2,1fr)}
-  .body{grid-template-columns:1fr;gap:8px}
-  .toc{display:none}
-  .content{max-width:none}
-}
-@media (max-width:640px){
-  body{font-size:16px}
-  .wrap{padding:0 16px}
-  .nav-in{gap:12px}
-  .nav .home span{display:none !important}
-  .nav .home{padding:10px 12px}
-  .brand{font-size:14.5px;gap:8px}
-  .brand img{width:26px;height:26px}
-  .intro{padding:52px 0 36px}
-  .glance{grid-template-columns:1fr}
-  .body{margin-top:44px;padding-bottom:72px}
-  .contact{padding:22px}
-}
-
-/* yukarı çık düğmesi */
-.to-top{position:fixed;right:20px;bottom:20px;z-index:35;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;
-  background:rgba(40,42,48,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);color:var(--text);
-  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,border-color .2s}
-.to-top.show{opacity:1;transform:none;pointer-events:auto}
-.to-top:hover{border-color:var(--blue-ink)}
-.to-top svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .js .rv{opacity:1;transform:none}
-  .progress{display:none}
+  #splash *,#splash *::before,#splash *::after{animation:none!important;transition:opacity .4s ease!important;transform:none!important;filter:none!important}
+  #splash .studio{opacity:1}#splash.s2 .studio{opacity:0}
+  #splash .w1 i b{transform:none}#splash.s2 .w1{opacity:0}
+  #splash.s3 .pcard{opacity:1}#splash .w2 i b{transform:none}#splash .w2{opacity:0}#splash.s3 .w2{opacity:1}
+  #splash.iris{-webkit-mask:none;mask:none;transition:opacity .5s!important}#splash.iris.open{opacity:0}
+  .float,.bgfx i{animation:none}
+  *{scroll-behavior:auto!important}
 }
+
+@media(max-width:980px){
+  .doc{grid-template-columns:1fr}.toc{display:none}.pill{display:flex}
+  .hero-g{grid-template-columns:1fr}.hero .shm{margin:10px auto 0;max-width:300px;order:2}
+  .flow{grid-template-columns:1fr}
+  footer{padding-bottom:100px}
+}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.back span{display:none}.back{width:40px;padding:0;justify-content:center}.nav{top:10px}.hero{padding-top:120px}.lang button,.lang .knob{width:36px}.lang[data-l="en"] .knob{transform:translateX(36px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.pt{transition:opacity .2s}}
+@media (forced-colors:active){.card::before{display:none}.card{border:1px solid CanvasText}}
 </style>
 </head>
 <body>
-<div class="progress" id="progress" aria-hidden="true"></div>
+<!-- ===================== SPLASH (privacy: plays on reload, pure CSS + JS) ===================== -->
+<div id="splash" aria-hidden="true">
+  <div class="g1"></div><div class="g2"></div><div class="grid"></div><div class="vig"></div>
+  <div class="c">
+    <div class="mk">
+      <div class="glow"></div>
+      <svg class="ring" viewBox="0 0 200 200"><defs>
+        <linearGradient id="spG1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA0FF"/><stop offset="1" stop-color="#C2B0FF"/></linearGradient>
+        <linearGradient id="spG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4CCFF"/><stop offset="1" stop-color="#4F7DDB"/></linearGradient></defs>
+        <circle class="t" cx="100" cy="100" r="98"/><circle class="d" cx="100" cy="100" r="88" pathLength="100"/>
+        <circle class="p p1" cx="100" cy="100" r="98" pathLength="100"/><circle class="p p2" cx="100" cy="100" r="98" pathLength="100"/></svg>
+      <div class="lay"><img class="studio" src="odforge-logo.webp" alt="" width="1100" height="630" fetchpriority="high"></div>
+      <div class="lay"><div class="pcard"><img src="logo.png" alt="" width="256" height="256"></div></div>
+    </div>
+    <div class="words">
+      <div class="word w1" id="spW1"></div>
+      <div class="word w2" id="spW2"></div>
+    </div>
+    <div class="meta"><span class="lb" id="spL">SOFTWARE STUDIO</span><span class="bar"><i id="spB"></i></span><em id="spN">0</em></div>
+  </div>
+</div>
+<script>
+/* Splash: runs before anything else so the page never flashes */
+(function(){
+  var STUDIO='OD FORGE',PRODUCT='DocLantern';
+  var el=document.getElementById('splash'),H=document.documentElement,q=new URLSearchParams(location.search);
+  var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{},reload=nav.type==='reload';
+    var skip=!q.has('splash')&&!reload; /* privacy: splash only on F5 / reload */
+  var done;window.__splashDone=new Promise(function(r){done=r});
+  if(skip){el.remove();done();return}
+  H.classList.add('sp-on');
+  function letters(t,base){return t.split('').map(function(ch,i){return ch===' '?'<i style="width:.5em"></i>':'<i><b style="--i:'+(i+(base||0))+'">'+ch+'</b></i>'}).join('')}
+  document.getElementById('spW1').innerHTML=letters(STUDIO);
+  var w2=document.getElementById('spW2'),words=PRODUCT.split(' '),lines=[PRODUCT];
+  if(PRODUCT.length>14){w2.classList.add('sm');if(words.length>1){var h=Math.ceil(words.length/2);lines=[words.slice(0,h).join(' '),words.slice(h).join(' ')]}}
+  var k=0;w2.innerHTML='<span class="nm">'+lines.map(function(l){var s='<span class="l">'+letters(l,k)+'</span>';k+=l.length;return s}).join('')+'<span class="uline"></span></span>';
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var P=el.querySelectorAll('.ring .p'),B=document.getElementById('spB'),N=document.getElementById('spN'),L=document.getElementById('spL');
+  var S1=1600,TR=600,S2=1400,TOTAL=S1+TR+S2+400,t0=performance.now(),loaded=document.readyState==='complete',shown=0,ended=false,timers=[];
+  addEventListener('load',function(){loaded=true});
+  timers.push(setTimeout(function(){loaded=true},4000));
+  timers.push(setTimeout(function(){el.classList.add('s2');L.classList.add('f');setTimeout(function(){L.textContent=STUDIO+' PRESENTS';L.classList.remove('f')},300)},S1));
+  timers.push(setTimeout(function(){el.classList.add('s3')},S1+TR));
+  function paint(){var o=(100-shown*100).toFixed(2);P[0].style.strokeDashoffset=o;P[1].style.strokeDashoffset=o;B.style.setProperty('--p',shown.toFixed(3));N.textContent=Math.round(shown*100)}
+  function tick(now){
+    if(ended)return;
+    /* linear: the ring fills at one steady speed across both scenes */
+    var t=now-t0;shown=Math.min(1,t/TOTAL);if(!loaded)shown=Math.min(shown,.97);
+    paint();
+    if(shown<.999)requestAnimationFrame(tick);else{shown=1;paint();setTimeout(finish,240)}
+  }
+  requestAnimationFrame(tick);
+  function finish(){
+    if(ended)return;ended=true;timers.forEach(clearTimeout);
+    el.classList.add('out');
+    setTimeout(function(){
+      el.classList.add('iris');void el.offsetWidth;
+      requestAnimationFrame(function(){el.classList.add('open')});
+      H.classList.remove('sp-on');done();if(window.__lenis)window.__lenis.start();
+    },rm?200:520);
+    setTimeout(function(){el.remove()},rm?900:2000);
+  }
+  function skipNow(){if(ended)return;shown=1;paint();finish()}
+  el.addEventListener('click',skipNow);
+  addEventListener('keydown',function(e){if(e.key==='Escape')skipNow()});
+})();
+</script>
+<div class="pt" aria-hidden="true"><img src="logo.png" alt="" width="56" height="56"><span>doclantern</span></div>
+<div class="progress" id="prog"></div>
+<div class="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
+<div class="grain" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="index.html"><img src="logo.png" alt="" width="30" height="30"><span>DocLantern<span class="brand-sub"> – AI Notebook</span></span></a>
-    <div class="lang" role="group" aria-label="Dil / Language">
-      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
-    <a class="btn home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span data-lang-block="tr">Ana sayfa</span><span data-lang-block="en">Home</span></a>
+    <a class="brand" href="index.html" aria-label="DocLantern – AI Notebook"><img src="logo.png" alt="" width="32" height="32">DocLantern</a>
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span data-i18n="back">Ana sayfa</span></a>
+    <div class="lang" id="lang" data-l="tr" role="group" aria-label="Dil / Language"><span class="knob"></span><button type="button" data-set="tr" aria-pressed="true">TR</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
 
 <main>
-<!-- ============================================================ TÜRKÇE -->
-<div data-lang-block="tr" lang="tr">
-  <section class="intro">
-    <div class="wrap">
-      <span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>Gizlilik politikası</span>
-      <h1 class="rv" style="--i:1">Belgeleriniz bilgisayarınızda kalır.<span>Bu sayfa bunun nasıl olduğunu anlatır.</span></h1>
-      <p class="lede rv" style="--i:2">Bu politika, OD Forge tarafından geliştirilen DocLantern – AI Notebook Windows uygulamasının verilerinizi nasıl işlediğini açıklar. Kısaca: DocLantern belgelerinizi yalnızca sizin bilgisayarınızda işler ve hiçbir kişisel veriyi bize ya da başka birine göndermez.</p>
-      <div class="meta rv" style="--i:3">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Son güncelleme: 10 Ekim 2026</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Okuma süresi yaklaşık 3 dakika</span>
-      </div>
-      <div class="glance">
-        <div class="g rv" style="--i:0"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg></div><b>Yerel işleme</b><p>Yapay zekâ bilgisayarınızda çalışır; belgeler buluta gitmez.</p></div>
-        <div class="g rv" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A9 9 0 0 1 21 12a9 9 0 0 1-1.7 5.3M6.3 6.3A9 9 0 0 0 12 21a9 9 0 0 0 5.7-2"/></svg></div><b>Analitik yok</b><p>Kullanım istatistiği, reklam kimliği ya da konum toplanmaz.</p></div>
-        <div class="g rv" style="--i:2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M3 3l18 18"/></svg></div><b>Hesap yok</b><p>E-posta, şifre ya da kayıt istenmez.</p></div>
-        <div class="g rv" style="--i:3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><b>Ödeme Store'da</b><p>Pro satın alma Microsoft Store üzerinden yapılır; ödeme bilginizi görmeyiz.</p></div>
-      </div>
+<section class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <p class="eb" data-i18n="eb">Gizlilik politikası</p>
+      <h1 class="gt" data-i18n="h1">Belgeleriniz bilgisayarınızda kalır</h1>
+      <p class="lead" data-i18n="lead">DocLantern – AI Notebook, belgelerinizi yalnızca sizin bilgisayarınızda işler ve hiçbir kişisel veriyi bize ya da başka birine göndermez. Bu sayfa, uygulamanın internete hangi durumlarda neden bağlandığını açıkça anlatır.</p>
+      <p class="upd" data-i18n="upd">Son güncelleme: 10 Ekim 2026 · Okuma süresi yaklaşık 3 dakika</p>
     </div>
-  </section>
-
-  <div class="wrap body">
-    <nav class="toc" aria-label="İçindekiler">
-      <small>İçindekiler</small>
-      <ol>
-        <li><a href="#tr-1"><span>01</span>Bilgisayarınızda tutulan veriler</a></li>
-        <li><a href="#tr-2"><span>02</span>Yapay zekâ işlemleri</a></li>
-        <li><a href="#tr-3"><span>03</span>İnternet bağlantısı kullanılan durumlar</a></li>
-        <li><a href="#tr-4"><span>04</span>Toplamadığımız veriler</a></li>
-        <li><a href="#tr-5"><span>05</span>Bize gönderdiğiniz e-postalar</a></li>
-        <li><a href="#tr-6"><span>06</span>Çocuklar</a></li>
-        <li><a href="#tr-7"><span>07</span>Değişiklikler ve iletişim</a></li>
-      </ol>
-    </nav>
-    <article class="content">
-      <section class="sec rv" id="tr-1">
-        <div class="num">01</div>
-        <h2>Bilgisayarınızda tutulan veriler</h2>
-        <p>Uygulamaya eklediğiniz belgeler ve bunlardan üretilen içerik, Windows kullanıcı hesabınızın uygulama veri klasöründe saklanır:</p>
-        <div class="rows">
-          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><p>Belgelerin metni, sayfa görüntüleri ve arama dizini</p></div>
-          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><p>Özetler, sohbet geçmişi, notlar, etiketler ve sayfa çizimleri</p></div>
-          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><p>Ayarlarınız ve sorunları gidermek için tutulan yerel uygulama günlüğü</p></div>
-        </div>
-        <p>Bu veriler bilgisayarınızdan dışarı gönderilmez. Bir belgeyi uygulamadan sildiğinizde ilgili kayıtlar da silinir. Uygulamayı kaldırdığınızda Windows bu klasörü de kaldırır.</p>
-      </section>
-
-      <section class="sec rv" id="tr-2">
-        <div class="num">02</div>
-        <h2>Yapay zekâ işlemleri</h2>
-        <p>Özetleme, soru-cevap, sınav hazırlama ve görsel okuma, bilgisayarınızda çalışan bir yapay zekâ modeliyle yapılır. Belgeleriniz ve sorularınız hiçbir bulut hizmetine gönderilmez.</p>
-      </section>
-
-      <section class="sec rv" id="tr-3">
-        <div class="num">03</div>
-        <h2>İnternet bağlantısı kullanılan durumlar</h2>
-        <p>DocLantern çevrimdışı çalışır. Bağlantı yalnızca aşağıdaki üç durumda kullanılır:</p>
-        <div class="cards">
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Microsoft Store</h3><p>Pro satın aldığınızda ya da Pro durumunuzu kontrol ettiğinizde lisans bilgisi Microsoft Store üzerinden doğrulanır. Bu işlem Microsoft'un gizlilik bildirimine tabidir; OD Forge ödeme bilgilerinizi görmez.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Model dosyaları</h3><p>Model dosyaları normalde uygulama paketiyle gelir. Eksik ya da bozuk bir model dosyası varsa ve siz indirmeyi başlatırsanız, dosya herkese açık bir model deposundan (Hugging Face) indirilir. Bu indirmede belgelerinizden hiçbir bilgi gönderilmez.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-posta ve web sitesi</h3><p>Uygulamadaki e-posta ya da web sitesi düğmelerine tıkladığınızda varsayılan e-posta programınız ya da tarayıcınız açılır. Göndereceğiniz içeriği siz belirlersiniz.</p></div>
-        </div>
-      </section>
-
-      <section class="sec rv" id="tr-4">
-        <div class="num">04</div>
-        <h2>Toplamadığımız veriler</h2>
-        <p>DocLantern kullanım istatistiği, analitik, reklam kimliği ya da konum bilgisi toplamaz. Hesap oluşturmanızı istemez.</p>
-        <div class="chips" aria-hidden="true">
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Kullanım istatistiği</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Analitik</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Reklam kimliği</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Konum</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Hesap</span>
-        </div>
-      </section>
-
-      <section class="sec rv" id="tr-5">
-        <div class="num">05</div>
-        <h2>Bize gönderdiğiniz e-postalar</h2>
-        <p>odforge@hotmail.com adresine yazdığınızda e-posta adresinizi ve mesajınızı yalnızca size cevap vermek ve uygulamayı geliştirmek için kullanırız; üçüncü kişilerle paylaşmayız. Silinmesini isterseniz aynı adrese yazmanız yeterlidir.</p>
-      </section>
-
-      <section class="sec rv" id="tr-6">
-        <div class="num">06</div>
-        <h2>Çocuklar</h2>
-        <p>DocLantern kişisel veri toplamadığı için çocuklardan da bilerek veri toplamaz.</p>
-      </section>
-
-      <section class="sec rv" id="tr-7">
-        <div class="num">07</div>
-        <h2>Değişiklikler ve iletişim</h2>
-        <p>Bu politikayı güncellersek değişikliği bu sayfada, yeni bir tarihle yayımlarız.</p>
-        <div class="contact" style="margin-top:22px">
-          <div><b>Bir sorunuz mu var?</b><p>Gizlilikle ilgili her soruya cevap veriyoruz.</p></div>
-          <a class="btn btn-primary" href="mailto:odforge@hotmail.com?subject=DocLantern%20gizlilik">odforge@hotmail.com</a>
-        </div>
-      </section>
-    </article>
-  </div>
+    <div class="shm" id="shm" aria-hidden="true">
+  <svg viewBox="0 0 400 400">
+    <defs>
+      <linearGradient id="dshg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#223152"/><stop offset="1" stop-color="#0D111A"/></linearGradient>
+      <linearGradient id="dshe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4CCFF"/><stop offset=".5" stop-color="#5C86D6"/><stop offset="1" stop-color="#3F6FD0"/></linearGradient>
+      <linearGradient id="dscg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DBAF2" stop-opacity="0"/><stop offset=".5" stop-color="#9DBAF2" stop-opacity=".5"/><stop offset="1" stop-color="#9DBAF2" stop-opacity="0"/></linearGradient>
+      <clipPath id="dshc"><path d="M200 70 L300 108 V200 C300 262 258 306 200 330 C142 306 100 262 100 200 V108 Z"/></clipPath>
+    </defs>
+    <circle class="ring" cx="200" cy="200" r="180"/>
+    <circle class="ring d" cx="200" cy="200" r="155"/>
+    <circle class="ring d2" cx="200" cy="200" r="128"/>
+    <g class="orbit"><circle class="orb" cx="200" cy="20" r="4"/></g>
+    <g class="orbit r"><circle class="orb g" cx="355" cy="200" r="3"/></g>
+    <path class="sh-glow" d="M200 70 L300 108 V200 C300 262 258 306 200 330 C142 306 100 262 100 200 V108 Z" fill="#5C86D6"/>
+    <path class="sh-body draw" style="--l:760" d="M200 70 L300 108 V200 C300 262 258 306 200 330 C142 306 100 262 100 200 V108 Z"/>
+    <g clip-path="url(#dshc)"><rect class="scan" x="90" y="170" width="220" height="40"/></g>
+    <g class="lock-g"><rect class="lock draw" style="--l:300" x="164" y="186" width="72" height="58" rx="10"/><path class="lock draw" style="--l:140" d="M178 186 V168 a22 22 0 0 1 44 0 V186"/><circle cx="200" cy="212" r="6" fill="#F2F6FF"/><path class="lock" d="M200 218 v10"/></g>
+  </svg>
+  <span class="shc" style="--i:0"><i></i><span data-i18n="sh1">Hesap gerekmez</span></span>
+  <span class="shc" style="--i:1"><i></i><span data-i18n="sh2">Buluta yükleme yok</span></span>
+  <span class="shc" style="--i:2"><i></i><span data-i18n="sh3">Belgeler bilgisayarında</span></span>
+  <span class="shc" style="--i:3"><i></i><span data-i18n="sh4">İnternetsiz çalışır</span></span>
 </div>
+  </div>
+</section>
 
-<!-- ============================================================ ENGLISH -->
-<div data-lang-block="en" lang="en">
-  <section class="intro">
-    <div class="wrap">
-      <span class="eyebrow rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>Privacy policy</span>
-      <h1 class="rv" style="--i:1">Your documents stay on your PC.<span>This page explains how.</span></h1>
-      <p class="lede rv" style="--i:2">This policy explains how DocLantern – AI Notebook, a Windows app developed by OD Forge, handles your data. In short: DocLantern processes your documents only on your computer and does not send any personal data to us or anyone else.</p>
-      <div class="meta rv" style="--i:3">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Last updated: October 10, 2026</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About a 3-minute read</span>
-      </div>
-      <div class="glance">
-        <div class="g rv" style="--i:0"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8m-4-4v4"/></svg></div><b>Processed locally</b><p>The AI runs on your computer; documents never go to the cloud.</p></div>
-        <div class="g rv" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A9 9 0 0 1 21 12a9 9 0 0 1-1.7 5.3M6.3 6.3A9 9 0 0 0 12 21a9 9 0 0 0 5.7-2"/></svg></div><b>No analytics</b><p>No usage statistics, advertising IDs or location data.</p></div>
-        <div class="g rv" style="--i:2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M3 3l18 18"/></svg></div><b>No account</b><p>No email, password or sign-up required.</p></div>
-        <div class="g rv" style="--i:3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><b>Payment via Store</b><p>Pro is bought through Microsoft Store; we never see your payment details.</p></div>
-      </div>
-    </div>
-  </section>
+<div class="wrap">
+  <div class="flow">
+    <div class="card zone" style="--c:#5FC08F"><div class="hd"><i></i><span data-i18n="z1">Bilgisayarınızda kalır</span></div><ul data-i18n="z1l"><li>Belgeler, sayfa görüntüleri ve arama dizini</li><li>Özetler, sohbetler, notlar, etiketler ve çizimler</li><li>Ayarlar ve yerel uygulama günlüğü</li></ul></div>
+    <div class="card zone" style="--c:#9DBAF2"><div class="hd"><i></i><span data-i18n="z2">Dışarı gider (yalnızca gerekince)</span></div><ul data-i18n="z2l"><li>Pro satın alırken Microsoft Store lisans doğrulaması</li><li>Eksik yapay zekâ dosyasını siz başlatırsanız indirme isteği</li><li>Sizin yazdığınız e-postalar</li></ul></div>
+    <div class="card zone" style="--c:#E0776B"><div class="hd"><i></i><span data-i18n="z3">Hiç toplanmaz</span></div><ul data-i18n="z3l"><li>Belgelerinizin içeriği ve sorularınız</li><li>Kullanım istatistiği, analitik, reklam kimliği</li><li>Konum ve hesap bilgisi</li></ul></div>
+  </div>
 
-  <div class="wrap body">
-    <nav class="toc" aria-label="Contents">
-      <small>Contents</small>
-      <ol>
-        <li><a href="#en-1"><span>01</span>Data stored on your computer</a></li>
-        <li><a href="#en-2"><span>02</span>AI processing</a></li>
-        <li><a href="#en-3"><span>03</span>When an internet connection is used</a></li>
-        <li><a href="#en-4"><span>04</span>Data we do not collect</a></li>
-        <li><a href="#en-5"><span>05</span>Emails you send us</a></li>
-        <li><a href="#en-6"><span>06</span>Children</a></li>
-        <li><a href="#en-7"><span>07</span>Changes and contact</a></li>
-      </ol>
-    </nav>
-    <article class="content">
-      <section class="sec rv" id="en-1">
-        <div class="num">01</div>
-        <h2>Data stored on your computer</h2>
-        <p>The documents you add and the content generated from them are stored in the app data folder of your Windows user account:</p>
-        <div class="rows">
-          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><p>Document text, page images and the search index</p></div>
-          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><p>Summaries, chat history, notes, tags and page drawings</p></div>
-          <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><p>Your settings and a local app log used for troubleshooting</p></div>
-        </div>
-        <p>This data never leaves your computer. When you delete a document in the app, its records are deleted too. When you uninstall the app, Windows removes this folder as well.</p>
-      </section>
+  <div class="doc">
+    <nav class="card toc" aria-label="İçindekiler" id="toc"><b data-i18n="toc">İçindekiler</b></nav>
+    <article class="art" id="art">
+      <section id="s1"><h2><span class="n">01</span><span data-i18n="t1">Kısaca</span></h2><div data-i18n="b1"><p>DocLantern – AI Notebook, OD Forge tarafından Windows için geliştirilen bir belge asistanıdır. Uygulama <b>hesap açmanızı istemez</b>, reklam göstermez ve kullanım verisi toplamaz. OD Forge'un çalıştırdığı bir sunucu yoktur; belgeleriniz ve sorularınız bize hiçbir zaman ulaşmaz.</p></div></section>
 
-      <section class="sec rv" id="en-2">
-        <div class="num">02</div>
-        <h2>AI processing</h2>
-        <p>Summaries, questions and answers, quizzes and image reading are handled by an AI model running on your computer. Your documents and questions are never sent to a cloud service.</p>
-      </section>
+      <section id="s2"><h2><span class="n">02</span><span data-i18n="t2">Bilgisayarınızda tutulan veriler</span></h2><div data-i18n="b2"><p>Uygulamaya eklediğiniz belgeler ve bunlardan üretilen içerik, Windows kullanıcı hesabınızın uygulama veri klasöründe saklanır:</p><ul><li>Belgelerin metni, sayfa görüntüleri ve arama dizini</li><li>Özetler, sohbet geçmişi, notlar, etiketler ve sayfa çizimleri</li><li>Ayarlarınız ve sorunları gidermek için tutulan yerel uygulama günlüğü</li></ul><p>Bu veriler bilgisayarınızdan dışarı gönderilmez.</p></div></section>
 
-      <section class="sec rv" id="en-3">
-        <div class="num">03</div>
-        <h2>When an internet connection is used</h2>
-        <p>DocLantern works offline. A connection is used only in these three cases:</p>
-        <div class="cards">
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Microsoft Store</h3><p>When you buy Pro or check your Pro status, your license is verified through Microsoft Store. This is covered by Microsoft's privacy statement; OD Forge never sees your payment details.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Model files</h3><p>The model files normally ship with the app package. If a model file is missing or damaged and you start the download, it is fetched from a public model repository (Hugging Face). No information from your documents is sent.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email and website</h3><p>Clicking the email or website buttons in the app opens your default email program or browser. You decide what you send.</p></div>
-        </div>
-      </section>
+      <section id="s3"><h2><span class="n">03</span><span data-i18n="t3">Yapay zekâ işlemleri</span></h2><div data-i18n="b3"><p>Özetleme, soru-cevap, sınav hazırlama ve görsel okuma, <b>bilgisayarınızda çalışan</b> bir yapay zekâ ile yapılır. Belgeleriniz ve sorularınız hiçbir bulut hizmetine gönderilmez.</p></div></section>
 
-      <section class="sec rv" id="en-4">
-        <div class="num">04</div>
-        <h2>Data we do not collect</h2>
-        <p>DocLantern does not collect usage statistics, analytics, advertising IDs or location data, and it does not require an account.</p>
-        <div class="chips" aria-hidden="true">
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Usage statistics</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Analytics</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Advertising ID</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Location</span>
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>Account</span>
-        </div>
-      </section>
+      <section id="s4"><h2><span class="n">04</span><span data-i18n="t4">İnternet bağlantısı kullanılan durumlar</span></h2><div data-i18n="b4"><p>DocLantern çevrimdışı çalışır. Bağlantı yalnızca aşağıdaki durumlarda kullanılır ve hiçbirinde belgelerinizden bilgi gönderilmez:</p><ul><li><b>Microsoft Store:</b> Pro satın aldığınızda ya da Pro durumunuzu kontrol ettiğinizde lisansınız Microsoft Store üzerinden doğrulanır. Bu işlem Microsoft'un gizlilik bildirimine tabidir; OD Forge ödeme bilgilerinizi görmez.</li><li><b>Yapay zekâ dosyaları:</b> bu dosyalar normalde uygulama paketiyle gelir. Eksik ya da bozuk bir dosya varsa ve indirmeyi siz başlatırsanız, dosya herkese açık bir indirme adresinden alınır.</li><li><b>E-posta ve web sitesi:</b> uygulamadaki e-posta ya da web sitesi düğmelerine tıkladığınızda varsayılan e-posta programınız ya da tarayıcınız açılır. Göndereceğiniz içeriği siz belirlersiniz.</li></ul></div></section>
 
-      <section class="sec rv" id="en-5">
-        <div class="num">05</div>
-        <h2>Emails you send us</h2>
-        <p>When you write to odforge@hotmail.com, we use your email address and message only to reply to you and to improve the app, and we do not share them with third parties. To have them deleted, write to the same address.</p>
-      </section>
+      <section id="s5"><h2><span class="n">05</span><span data-i18n="t5">Toplamadığımız veriler</span></h2><div data-i18n="b5"><p>DocLantern kullanım istatistiği, analitik, reklam kimliği ya da konum bilgisi toplamaz ve hesap oluşturmanızı istemez.</p></div></section>
 
-      <section class="sec rv" id="en-6">
-        <div class="num">06</div>
-        <h2>Children</h2>
-        <p>Because DocLantern does not collect personal data, it does not knowingly collect data from children.</p>
-      </section>
+      <section id="s6"><h2><span class="n">06</span><span data-i18n="t6">Saklama ve silme</span></h2><div data-i18n="b6"><ul><li>Veriler siz silene kadar bilgisayarınızda kalır.</li><li>Bir belgeyi uygulamadan sildiğinizde ilgili özetler, notlar ve sohbetler de silinir; başka bir yerde kopyası kalmaz.</li><li>Uygulamayı kaldırdığınızda Windows uygulama veri klasörünü de kaldırır.</li></ul></div></section>
 
-      <section class="sec rv" id="en-7">
-        <div class="num">07</div>
-        <h2>Changes and contact</h2>
-        <p>If we update this policy, we will publish the change on this page with a new date.</p>
-        <div class="contact" style="margin-top:22px">
-          <div><b>Have a question?</b><p>We answer every privacy question.</p></div>
-          <a class="btn btn-primary" href="mailto:odforge@hotmail.com?subject=DocLantern%20privacy">odforge@hotmail.com</a>
-        </div>
-      </section>
+      <section id="s7"><h2><span class="n">07</span><span data-i18n="t7">Bize gönderdiğiniz e-postalar</span></h2><div data-i18n="b7"><p>odforge@hotmail.com adresine yazdığınızda e-posta adresinizi ve mesajınızı yalnızca size cevap vermek ve uygulamayı geliştirmek için kullanırız; üçüncü kişilerle paylaşmayız. Silinmesini isterseniz aynı adrese yazmanız yeterlidir.</p></div></section>
+
+      <section id="s8"><h2><span class="n">08</span><span data-i18n="t8">Çocuklar</span></h2><div data-i18n="b8"><p>DocLantern kişisel veri toplamadığı için çocuklardan da bilerek veri toplamaz.</p></div></section>
+
+      <section id="s9"><h2><span class="n">09</span><span data-i18n="t9">Değişiklikler</span></h2><div data-i18n="b9"><p>Bu politikayı güncellersek değişikliği bu sayfada, yeni bir tarihle yayımlarız.</p></div></section>
+
+      <section id="s10"><h2><span class="n">10</span><span data-i18n="t10">İletişim</span></h2><div data-i18n="b10"><p>Gizlilikle ilgili her sorunuza cevap veriyoruz.</p></div><a class="mail" href="mailto:odforge@hotmail.com?subject=DocLantern%20gizlilik">odforge@hotmail.com</a></section>
     </article>
   </div>
 </div>
 </main>
 
-<button class="to-top" id="to-top" type="button" aria-label="Yukarı çık / Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a class="brand" href="index.html"><img src="logo.png" alt="" width="34" height="34"><span>DocLantern<span class="brand-sub"> – AI Notebook</span></span></a>
-        <p><span data-lang-block="tr">OD Forge'un geliştirdiği, belgelerinizi kendi bilgisayarınızda çalışan yapay zekâyla özetleyen ve sorgulayan bir Windows uygulaması.</span><span data-lang-block="en">A Windows desktop app by OD Forge that summarizes and answers questions about your documents with AI running on your own PC.</span></p>
-        <div class="social" id="social">
-          <a id="yt-link" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
-          <a id="ig-link" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        </div>
-      </div>
-      <nav class="foot-col" aria-label="Ürün / Product">
-        <h4><span data-lang-block="tr">Ürün</span><span data-lang-block="en">Product</span></h4>
-        <ul>
-          <li><a href="index.html#how"><span data-lang-block="tr">Nasıl çalışır</span><span data-lang-block="en">How it works</span></a></li>
-          <li><a href="index.html#features"><span data-lang-block="tr">Özellikler</span><span data-lang-block="en">Features</span></a></li>
-          <li><a href="index.html#pricing"><span data-lang-block="tr">Ücretsiz ve Pro</span><span data-lang-block="en">Free &amp; Pro</span></a></li>
-          <li><a href="index.html#pricing" id="store-link">Microsoft Store</a></li>
-        </ul>
-      </nav>
-      <nav class="foot-col" aria-label="Destek / Support">
-        <h4><span data-lang-block="tr">Destek</span><span data-lang-block="en">Support</span></h4>
-        <ul>
-          <li><a href="index.html#faq"><span data-lang-block="tr">Sık sorulanlar</span><span data-lang-block="en">FAQ</span></a></li>
-          <li><a href="#top" id="pp-top"><span data-lang-block="tr">Gizlilik politikası</span><span data-lang-block="en">Privacy policy</span></a></li>
-          <li><a href="mailto:odforge@hotmail.com">odforge@hotmail.com</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="foot-bottom">
-      <span>© <span id="year">2026</span> OD Forge. <span data-lang-block="tr">Tüm hakları saklıdır.</span><span data-lang-block="en">All rights reserved.</span></span>
-      <span><span data-lang-block="tr">Belgelerini buluta göndermek istemeyenler için yapıldı.</span><span data-lang-block="en">Made for people who'd rather keep their documents off the cloud.</span></span>
-    </div>
-  </div>
-</footer>
+<div class="pill" id="pill" aria-hidden="true">
+  <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke="rgba(170,195,255,.15)"/><circle id="pr" cx="18" cy="18" r="15" stroke="#5C86D6" stroke-dasharray="94.25" stroke-dashoffset="94.25" stroke-linecap="round"/></svg>
+  <div class="tt"><small id="pn">01 / 10</small><span id="ptt"></span></div>
+  <button type="button" id="pp" aria-label="Önceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg></button>
+  <button type="button" id="pnx" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+
+<footer><div class="wrap"><span>© 2026 OD Forge · DocLantern – AI Notebook</span><a href="index.html" data-i18n="back">Ana sayfa</a></div></footer>
 
 <script>
-/* Ana sayfadaki SITE ayarlarıyla aynı tutun */
-const SITE = {
-  storeUrl: "",
-  youtube: "",
-  instagram: ""
+var EN={
+title:"Privacy policy · DocLantern",desc:"DocLantern privacy policy: your documents are processed only on your PC, with no analytics, ads or account. See when the internet is used and why.",
+back:"Home",eb:"Privacy policy",h1:"Your documents stay on your PC",
+lead:"DocLantern – AI Notebook processes your documents only on your computer and does not send any personal data to us or anyone else. This page explains clearly when the app connects to the internet and why.",
+upd:"Last updated: October 10, 2026 · About a 3-minute read",
+z1:"Stays on your PC",z1l:"<li>Documents, page images and the search index</li><li>Summaries, chats, notes, tags and drawings</li><li>Settings and the local app log</li>",
+z2:"Goes out (only when needed)",z2l:"<li>Microsoft Store license check when you buy Pro</li><li>A download request if you start fetching a missing AI file</li><li>Emails you write to us</li>",
+z3:"Never collected",z3l:"<li>The content of your documents and your questions</li><li>Usage statistics, analytics, advertising IDs</li><li>Location and account details</li>",
+toc:"Contents",sh1:"No account needed",sh2:"No cloud uploads",sh3:"Documents stay on your PC",sh4:"Works offline",
+t1:"In short",b1:"<p>DocLantern – AI Notebook is a document assistant for Windows made by OD Forge. The app <b>doesn't ask you to create an account</b>, shows no ads and collects no usage data. OD Forge runs no server for it; your documents and questions never reach us.</p>",
+t2:"Data stored on your computer",b2:"<p>The documents you add and the content generated from them are stored in the app data folder of your Windows user account:</p><ul><li>Document text, page images and the search index</li><li>Summaries, chat history, notes, tags and page drawings</li><li>Your settings and a local app log used for troubleshooting</li></ul><p>This data never leaves your computer.</p>",
+t3:"AI processing",b3:"<p>Summaries, questions and answers, quizzes and image reading are handled by an AI <b>running on your computer</b>. Your documents and questions are never sent to a cloud service.</p>",
+t4:"When an internet connection is used",b4:"<p>DocLantern works offline. A connection is used only in the cases below, and none of them send information from your documents:</p><ul><li><b>Microsoft Store:</b> when you buy Pro or check your Pro status, your license is verified through Microsoft Store. This is covered by Microsoft's privacy statement; OD Forge never sees your payment details.</li><li><b>AI files:</b> these normally ship with the app package. If a file is missing or damaged and you start the download, it is fetched from a public download address.</li><li><b>Email and website:</b> clicking the email or website buttons in the app opens your default email program or browser. You decide what you send.</li></ul>",
+t5:"Data we do not collect",b5:"<p>DocLantern does not collect usage statistics, analytics, advertising IDs or location data, and it does not require an account.</p>",
+t6:"Retention and deletion",b6:"<ul><li>Your data stays on your PC until you delete it.</li><li>When you delete a document in the app, its summaries, notes and chats are deleted too; no copy is left anywhere else.</li><li>When you uninstall the app, Windows removes its data folder as well.</li></ul>",
+t7:"Emails you send us",b7:"<p>When you write to odforge@hotmail.com, we use your email address and message only to reply to you and to improve the app, and we do not share them with third parties. To have them deleted, write to the same address.</p>",
+t8:"Children",b8:"<p>Because DocLantern does not collect personal data, it does not knowingly collect data from children.</p>",
+t9:"Changes",b9:"<p>If we update this policy, we will publish the change on this page with a new date.</p>",
+t10:"Contact",b10:"<p>We answer every privacy question.</p>"
 };
-const $$ = s => Array.from(document.querySelectorAll(s));
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+var TR={},lang='tr';
+document.querySelectorAll('[data-i18n]').forEach(function(e){var k=e.dataset.i18n;if(!(k in TR))TR[k]=e.innerHTML});
+TR.title=document.title;TR.desc=document.querySelector('meta[name=description]').content;
+function t(k){return (lang==='en'?EN:TR)[k]}
+var secs=[].slice.call(document.querySelectorAll('.art section')),toc=document.getElementById('toc');
+function buildToc(){toc.querySelectorAll('a').forEach(function(a){a.remove()});secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2 span:last-child').textContent;toc.appendChild(a)})}
+function applyLang(l){lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(function(e){var v=t(e.dataset.i18n);if(v!=null)e.innerHTML=v});
+  document.title=t('title');document.querySelector('meta[name=description]').content=t('desc');
+  var g=document.getElementById('lang');g.dataset.l=l;g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+  toc.setAttribute('aria-label',l==='en'?'Contents':'İçindekiler');
+  document.getElementById('pp').setAttribute('aria-label',l==='en'?'Previous':'Önceki');document.getElementById('pnx').setAttribute('aria-label',l==='en'?'Next':'Sonraki');
+  buildToc();spy();try{localStorage.setItem('doclantern-lang',l)}catch(e){}}
+document.getElementById('lang').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.dataset.set===lang)return;var H=document.documentElement;H.classList.add('lswap');setTimeout(function(){applyLang(b.dataset.set);requestAnimationFrame(function(){H.classList.remove('lswap')})},150)});
 
-/* Dil: adres (#en / #tr) > kayıtlı seçim (ana sayfayla ortak) > tarayıcı dili */
-function pickLang(){
-  const h = location.hash.toLowerCase();
-  if (h.startsWith("#en")) return "en";
-  if (h.startsWith("#tr")) return "tr";
-  const s = store("site_lang"); if (s === "tr" || s === "en") return s;
-  return (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en";
+/* scroll spy + progress + mobile pill */
+var cur=0,prog=document.getElementById('prog'),pr=document.getElementById('pr');
+function spy(){
+  var y=scrollY,h=document.documentElement.scrollHeight-innerHeight,p=h>0?y/h:0;prog.style.transform='scaleX('+p+')';
+  var i=0;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<innerHeight*.35)i=k});cur=i;
+  toc.querySelectorAll('a').forEach(function(a,k){a.classList.toggle('on',k===i)});
+  var a=secs[0].getBoundingClientRect().top+y,b=secs[secs.length-1].getBoundingClientRect().bottom+y-innerHeight,pp=Math.max(0,Math.min(1,(y-a+innerHeight*.35)/(b-a+innerHeight*.35)));
+  pr.style.strokeDashoffset=(94.25*(1-pp)).toFixed(2);
+  document.getElementById('pn').textContent=String(i+1).padStart(2,'0')+' / '+secs.length;
+  document.getElementById('ptt').textContent=secs[i].querySelector('h2 span:last-child').textContent;
+  document.getElementById('pp').disabled=i===0;document.getElementById('pnx').disabled=i===secs.length-1;
 }
-let io;
-function setLang(lang, push){
-  document.documentElement.lang = lang;
-  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  store("site_lang", lang);
-  if (push) history.replaceState(null, "", "#" + lang);
-  reveal(); watchToc();
-}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
+document.getElementById('pp').addEventListener('click',function(){if(cur>0)secs[cur-1].scrollIntoView()});
+document.getElementById('pnx').addEventListener('click',function(){if(cur<secs.length-1)secs[cur+1].scrollIntoView()});
 
-/* kaydırınca beliren bölümler */
-function reveal(){
-  const els = $$("[data-lang-block='" + document.documentElement.lang + "'] .rv");
-  if (reduce || !("IntersectionObserver" in window)){ els.forEach(e => e.classList.add("in")); return; }
-  if (io) io.disconnect();
-  io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }),
-    { threshold:.1, rootMargin:"0px 0px -6% 0px" });
-  els.forEach(e => { if (!e.classList.contains("in")) io.observe(e); });
-}
+/* initial language */
+(function(){var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('doclantern-lang')||localStorage.getItem('site_lang')}catch(e){}
+  var l=q==='en'||q==='tr'?q:(s||((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en'));applyLang(l==='en'?'en':'tr')})();
 
-/* içindekiler: okunan bölümü vurgula */
-let tocIo;
-function watchToc(){
-  if (!("IntersectionObserver" in window)) return;
-  if (tocIo) tocIo.disconnect();
-  const lang = document.documentElement.lang;
-  const links = $$("[data-lang-block='" + lang + "'] .toc a");
-  tocIo = new IntersectionObserver(es => es.forEach(en => {
-    if (en.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-  }), { rootMargin:"-30% 0px -60% 0px" });
-  $$("[data-lang-block='" + lang + "'] .sec").forEach(s => tocIo.observe(s));
-}
+/* shield: draw the outline + pop the chips when it scrolls into view (visible at rest without JS) */
+(function(){var s=document.getElementById('shm');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  s.classList.add('pre');var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');io.disconnect()}},{threshold:.35});io.observe(s)})();
 
-/* üstteki ilerleme çubuğu */
-const bar = document.getElementById("progress");
-let ticking = false;
-addEventListener("scroll", () => {
-  if (ticking) return; ticking = true;
-  requestAnimationFrame(() => {
-    ticking = false;
-    const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")";
+/* page transition: layer starts visible, fades out; going back to home skips the splash */
+(function(){
+  var pt=document.querySelector('.pt');
+  /* keep the icon on screen until it has loaded and been seen (also on F5), then fade */
+  var img=pt.querySelector('img'),t0=performance.now(),hid=false;
+  function hide(){if(hid)return;hid=true;setTimeout(function(){requestAnimationFrame(function(){requestAnimationFrame(function(){pt.classList.add('off')})})},Math.max(0,550-(performance.now()-t0)))}
+  if(img.complete&&img.naturalWidth)hide();else{img.addEventListener('load',hide);img.addEventListener('error',hide);setTimeout(hide,1500)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
+    if(!/\.html(\?|#|$)/.test(h)||/^https?:/.test(h)||a.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;
+    e.preventDefault();try{sessionStorage.setItem('dl-inner','1')}catch(x){}
+    pt.classList.remove('off');pt.classList.add('go');setTimeout(function(){location.href=h},420);
   });
-}, { passive:true });
-
-document.getElementById("year").textContent = new Date().getFullYear();
-[["yt-link", SITE.youtube], ["ig-link", SITE.instagram]].forEach(([id, url]) => { const a = document.getElementById(id); if (url) a.href = url; else a.remove(); });
-if (!document.getElementById("social").children.length) document.getElementById("social").remove();
-if (SITE.storeUrl){ const st = document.getElementById("store-link"); st.href = SITE.storeUrl; st.target = "_blank"; st.rel = "noopener"; }
-document.getElementById("pp-top").addEventListener("click", e => { e.preventDefault(); scrollTo({ top:0, behavior: reduce ? "auto" : "smooth" }); });
-$$(".lang button").forEach(b => b.addEventListener("click", () => { setLang(b.dataset.lang, true); scrollTo({ top:0, behavior: reduce ? "auto" : "smooth" }); }));
-addEventListener("hashchange", () => { const l = pickLang(); if (l !== document.documentElement.lang) setLang(l, false); });
-setLang(pickLang(), false);
-
-/* yukarı çık düğmesi */
-(() => {
-  const b = document.getElementById("to-top");
-  const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  addEventListener("scroll", () => b.classList.toggle("show", scrollY > innerHeight * 1.2), { passive:true });
-  b.addEventListener("click", () => scrollTo({ top:0, behavior: rm ? "auto" : "smooth" }));
+  addEventListener('pageshow',function(e){if(e.persisted){pt.classList.remove('go');pt.classList.add('off')}});
 })();
 </script>
 </body>
